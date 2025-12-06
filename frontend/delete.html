@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Student</title>
+    <style>
+        /* 1. BASE STYLES */
+        :root {
+            --primary-color: #4CAF50; /* Green (Used for general styling consistency) */
+            --danger-color: #f44336; /* Red (For the delete action) */
+            --background-light: #f4f7f6;
+            --background-white: #ffffff;
+            --text-dark: #333;
+            --border-light: #ddd;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center content horizontally */
+            padding-top: 50px;
+        }
+
+        /* 2. HEADER & MAIN CONTAINER */
+        h2 {
+            color: var(--danger-color); /* Use red for the heading */
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        /* Container for input and button to apply styling */
+        .delete-container {
+            width: 100%;
+            max-width: 400px; /* Constrain container width */
+            padding: 30px;
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            text-align: center;
+        }
+
+        /* 3. INPUT STYLES */
+        #id {
+            width: 80%; /* Takes up most of the container width */
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            box-sizing: border-box; 
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        #id:focus {
+            border-color: var(--danger-color); /* Focus border is red */
+            outline: none;
+            box-shadow: 0 0 5px rgba(244, 67, 54, 0.5);
+        }
+
+        /* 4. BUTTON STYLES (Red for Delete) */
+        button {
+            width: 80%; /* Matches input width */
+            background-color: var(--danger-color);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #D32F2F; /* Darker red */
+            transform: translateY(-1px);
+        }
+        
+        /* 5. MESSAGE AREA STYLES */
+        #msg {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ffebee; /* Lightest red background */
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+    </head>
+<body>
+
+<div class="delete-container"> 
+    <h2>Delete Student</h2>
+
+    <input type="number" id="id" placeholder="Student ID">
+    <button onclick="deleteStudent()">Delete</button>
+</div>
+
+<p id="msg"></p>
+
+<script>
+function deleteStudent() {
+    // Clear previous message
+    document.getElementById("msg").innerText = "Deleting student..."; 
+
+    const id = document.getElementById("id").value;
+
+    if (!id) {
+        document.getElementById("msg").innerText = "Please enter a Student ID.";
+        return; 
+    }
+
+    fetch("http://localhost:8080/student/" + id, {
+        method: "DELETE"
+    })
+    .then(res => res.text())
+    .then(msg => document.getElementById("msg").innerText = msg)
+    .catch(err => {
+        document.getElementById("msg").innerText = "Error deleting student. Check server connection.";
+        alert("Error deleting student");
+    });
+}
+</script>
+
+</body>
+</html>

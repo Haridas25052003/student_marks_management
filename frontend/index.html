@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Dashboard</title>
+   <style>
+    /* 1. BASE & TYPOGRAPHY */
+    :root {
+        --primary-color: #4CAF50; /* Green */
+        --background-light: #f4f7f6;
+        --background-white: #ffffff;
+        --text-dark: #333;
+        --shadow-light: rgba(0, 0, 0, 0.15);
+        --danger-color: #f44336;
+        --info-color: #2196F3;
+        --warning-color: #FFC107;
+    }
+
+    body {
+        /* Use a modern, readable font */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background-light);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+    }
+
+    /* 2. HEADER & TITLE STYLES */
+    .title {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 25px 40px;
+        text-align: center;
+        margin-bottom: 30px; 
+        margin-top: 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        font-size: 2em;
+    }
+
+    /* 3. MENU CONTAINER (FLEXBOX LAYOUT) */
+    .menu {
+        display: flex;
+        justify-content: center; 
+        flex-wrap: wrap; /* Allows menu items to wrap on small screens */
+        gap: 20px; 
+        padding: 30px 20px;
+        max-width: 1000px;
+        margin: 0 auto; 
+        border-radius: 10px; 
+        background-color: var(--background-white); 
+        box-shadow: 0 4px 12px var(--shadow-light); 
+    }
+
+    /* 4. INDIVIDUAL MENU LINK STYLES */
+    .menu a {
+        text-decoration: none; 
+        color: white; 
+        background-color: #757575; /* Default Neutral Gray */
+        padding: 15px 30px; 
+        border-radius: 8px; 
+        font-weight: 600; 
+        font-size: 1.1em;
+        transition: background-color 0.3s ease, transform 0.1s ease; 
+        min-width: 160px; 
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    }
+
+    /* 5. Color Highlighting based on action */
+    /* Add User (Info/Success Color) */
+    .menu a[href="add.html"] {
+        background-color: var(--info-color); 
+    }
+    .menu a[href="add.html"]:hover {
+        background-color: #1565C0;
+    }
+
+    /* Update Marks (Warning Color) */
+    .menu a[href="update.html"] {
+        background-color: var(--warning-color); 
+        color: var(--text-dark);
+    }
+    .menu a[href="update.html"]:hover {
+        background-color: #FFA000;
+    }
+
+    /* View Users (Primary Color) */
+    .menu a[href="list.html"] {
+        background-color: var(--primary-color);
+    }
+    .menu a[href="list.html"]:hover {
+        background-color: #388E3C;
+    }
+
+    /* Delete User (Danger Color) */
+    .menu a[href="delete.html"] {
+        background-color: var(--danger-color); 
+    }
+    .menu a[href="delete.html"]:hover {
+        background-color: #D32F2F;
+    }
+
+    /* 6. HOVER EFFECT (Applied to all links) */
+    .menu a:hover {
+        transform: translateY(-3px); /* Stronger lift effect */
+        box-shadow: 0 8px 15px var(--shadow-light); /* Stronger shadow */
+    }
+    
+ </style>
+  </head>
+<body>
+
+<h1 class="title">Student Management System</h1>
+
+<div class="menu">
+ <a href="add.html">Add User</a>
+ <a href="update.html">Update marks</a>
+ <a href="list.html">View Users</a>
+ <a href="delete.html">Delete User</a>
+</div>
+
+</body>
+</html>

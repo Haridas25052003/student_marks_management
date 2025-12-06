@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Students</title>
+    <style>
+        /* 1. BASE STYLES */
+        :root {
+            --primary-color: #4CAF50; /* Green (Header/Table Head) */
+            --background-light: #f4f7f6;
+            --background-white: #ffffff;
+            --text-dark: #333;
+            --border-light: #ddd;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center content horizontally */
+            padding: 30px;
+        }
+
+        /* 2. HEADER */
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        /* 3. TABLE STYLES */
+        table {
+            width: 100%;
+            max-width: 800px; /* Constrain table width */
+            border-collapse: collapse; /* Remove default table spacing */
+            margin-top: 20px;
+            background-color: var(--background-white);
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border-radius: 8px;
+            overflow: hidden; /* Ensures rounded corners apply to content */
+        }
+        
+
+        /* Table Headers (THEAD) */
+        thead tr {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            /* Use a lighter, internal border only */
+            border: 1px solid var(--border-light); 
+        }
+        
+        /* Remove redundant outer border from the table tag */
+        table[border="1"] {
+            border: none;
+        }
+
+        /* Table Body (TBODY) */
+        /* Alternating row colors for better readability (Zebra striping) */
+        tbody tr:nth-child(even) {
+            background-color: #f7f7f7; /* Very light gray for even rows */
+        }
+
+        /* Row Hover Effect */
+        tbody tr:hover {
+            background-color: #e0f2f1; /* Light teal/mint color on hover */
+            transition: background-color 0.3s ease;
+        }
+
+        /* Centering the Marks and ID columns */
+        tbody td:nth-child(1), /* ID column */
+        tbody td:nth-child(3) { /* Marks column */
+            text-align: center;
+        }
+    </style>
+    </head>
+<body onload="loadStudents()">
+
+<h2>All Students</h2>
+
+<table>
+ <thead>
+ <tr>
+ <th>ID</th>
+ <th>Name</th>
+ <th>Marks</th>
+ </tr>
+ </thead>
+ <tbody id="data"></tbody>
+</table>
+
+<script>
+function loadStudents() {
+ fetch("http://localhost:8080/students")
+ .then(res => res.json())
+ .then(students => {
+ let tbody = document.getElementById("data");
+ // Using map and join is generally faster than repeated innerHTML += 
+ const rows = students.map(s => `
+ <tr>
+ <td>${s.id}</td>
+<td>${s.name}</td>
+ <td>${s.marks}</td>
+ </tr>`);
+ 
+        tbody.innerHTML = rows.join('');
+ })
+.catch(err => alert("Failed to fetch data. Check server connection."));
+}
+</script>
+
+</body>
+</html>

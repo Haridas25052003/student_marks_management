@@ -1,0 +1,175 @@
+/* ========================================================= */
+/* 1. BASE & TYPOGRAPHY - Applied to ALL PAGES */
+/* ========================================================= */
+:root {
+    /* Define a color palette for easy updates */
+    --primary-color: #4CAF50; /* Green (Success/Primary Action) */
+    --secondary-color: #2196F3; /* Blue (Info/Secondary Action) */
+    --danger-color: #f44336; /* Red (Delete/Warning) */
+    --background-light: #f4f7f6;
+    --background-white: #ffffff;
+    --text-dark: #333;
+    --border-light: #ddd;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--background-white);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+/* Page Title Style */
+.title {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 0;
+    box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+/* ========================================================= */
+/* 2. NAVIGATION MENU (from your dashboard page) */
+/* ========================================================= */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    background-color: #e0e0e0;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Hover effect */
+.menu a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-light);
+}
+
+/* Specific color highlighting for key actions (using attribute selectors) */
+.menu a[href*="add"] { background-color: var(--secondary-color); color: white; }
+.menu a[href*="update"] { background-color: #FFC107; color: var(--text-dark); } /* Yellow */
+.menu a[href*="delete"] { background-color: var(--danger-color); color: white; }
+
+.menu a[href*="add"]:hover { background-color: #1976D2; }
+.menu a[href*="update"]:hover { background-color: #FFA000; }
+.menu a[href*="delete"]:hover { background-color: #D32F2F; }
+
+/* ========================================================= */
+/* 3. FORM STYLES (for add.html, update.html) */
+/* ========================================================= */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding/border calculation */
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+/* Submit/Action Button */
+.btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #388E3C; /* Darker green */
+}
+
+/* ========================================================= */
+/* 4. TABLE STYLES (for list.html) */
+/* ========================================================= */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+
+.data-table th, .data-table td {
+    border: 1px solid var(--border-light);
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Alternating row colors for better readability (Zebra striping) */
+.data-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Utility Class for Actions inside table cells (e.g., Edit/Delete links) */
+.table-actions a {
+    margin-right: 10px;
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.table-actions a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Marks</title>
+    <style>
+        /* 1. BASE STYLES */
+        :root {
+            --primary-color: #4CAF50; /* Green (For general consistency) */
+            --warning-color: #FFC107; /* Orange/Yellow for Update action */
+            --background-light: #f4f7f6;
+            --background-white: #ffffff;
+            --text-dark: #333;
+            --border-light: #ddd;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --text-warning: #795548; /* Dark brown for text over yellow */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center content horizontally */
+            padding-top: 50px;
+        }
+
+        /* 2. HEADER & MAIN CONTAINER */
+        h2 {
+            color: var(--warning-color); 
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        /* Container for the form elements */
+        .update-container {
+            width: 100%;
+            max-width: 400px; /* Constrain container width */
+            padding: 30px;
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            text-align: center;
+        }
+
+        /* 3. INPUT STYLES */
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            box-sizing: border-box; 
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 1em;
+            margin-bottom: 20px; /* Separates the inputs */
+        }
+
+        input:focus {
+            border-color: var(--warning-color); /* Focus border is yellow */
+            outline: none;
+            box-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+        }
+
+        /* 4. BUTTON STYLES (Warning Color for Update) */
+        button {
+            width: 100%;
+            background-color: var(--warning-color);
+            color: var(--text-dark); /* Dark text on light button */
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #FFB300; /* Darker yellow/orange */
+            transform: translateY(-1px);
+        }
+        
+        /* 5. MESSAGE AREA STYLES */
+        #msg {
+            margin-top: 30px;
+            padding: 15px 20px;
+            background-color: #fffde7; /* Lightest yellow background */
+            color: var(--text-warning);
+            border: 1px solid var(--warning-color);
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+    </head>
+<body>
+
+<div class="update-container">
+    <h2>Update Marks</h2>
+
+    <input type="number" id="id" placeholder="Student ID">
+    <input type="number" id="marks" placeholder="New Marks">
+
+    <button onclick="updateMarks()">Update</button>
+</div>
+
+<p id="msg"></p>
+
+<script>
+function updateMarks() {
+    document.getElementById("msg").innerText = "Processing update...";
+
+    const id = document.getElementById("id").value;
+    const marks = document.getElementById("marks").value;
+
+    if (!id || !marks) {
+        document.getElementById("msg").innerText = "Please enter both ID and Marks.";
+        return;
+    }
+
+    fetch("http://localhost:8080/student/" + id + "/" + marks, {
+        method: "PUT"
+    })
+    .then(res => res.text())
+    .then(msg => {
+        // Simple check to determine if the update message is positive or negative
+        const msgElement = document.getElementById("msg");
+        msgElement.innerText = msg;
+        
+        // Optional: Apply style based on success/error (simple logic)
+        if (msg.toLowerCase().includes("updated") || msg.toLowerCase().includes("success")) {
+            msgElement.style.backgroundColor = '#e8f5e9'; // Light green for success
+            msgElement.style.color = 'var(--primary-color)';
+        } else {
+            msgElement.style.backgroundColor = '#ffebee'; // Light red for error
+            msgElement.style.color = '#f44336';
+        }
+    })
+    .catch(err => {
+        document.getElementById("msg").innerText = "Error updating student. Check server connection.";
+        alert("Error updating student");
+    });
+}
+</script>
+
+</body>
+</html>
